@@ -178,7 +178,7 @@ regular intervals and populating its resolver's cache with
 information, or by running an authoritative server in parallel that
 acts as a local, authoritative root server for its associated resolver.
 Other mechanisms for implementing LocalRoot functionality MAY be used.
-To a client, the net effect of using any technique SHOULD be nearly
+To a client, the net effect of using any technique will hopefully be
 indistinguishable to that of a non-Localroot resolver.
 
 Note that enabling LocalRoot functionality in a resolver should have
@@ -303,7 +303,7 @@ requests with a SERVFAIL response code.
 
    When sending requests to a source of IANA root zone data, the
    resolver SHOULD minimize its impact on the source by querying at a
-   rate no faster than specified by the SOA refresh timer and SHOULD
+   rate no faster than specified by the SOA retry timer and SHOULD
    use data freshness protocol checks instead of downloading the
    entire contents at each refresh (example checks include the HEAD
    method {{RFC9110}} when using HTTP(s) or by querying the root
@@ -388,8 +388,8 @@ The following requirements are to be followed when creating and/or
 deploying a LocalRoot implementation:
 
 - A LocalRoot implementation MUST have a configured DNSSEC trust
-  anchor such as an up-to-date copy of the public part of the Key Signing
-  Key (KSK) {{RFC4033}} or used to sign the IANA root or its DS record.
+  anchor it can use to validate the root zone contents, such as IANA
+  root's Key Signing Key (KSK) {{RFC4033}} or DS record.
 
 - A LocalRoot implementation MUST retrieve or be provisioned with a
   copy of the entire current IANA root zone (including all DNSSEC-related
@@ -438,7 +438,7 @@ by using this mechanism.
 Secure DNS verification of an obtained copy of the IANA root zone is
 possible because of the use of the RSS's ZONEMD {{RFC8976}} record.
 This allows for the entire zone to be fetched and subsequently
-verified before being used within recursive resolvers resolvers.
+verified before being used within recursive resolvers.
 DNSSEC provides the same assurance for individual signed resource
 records sourced from the IANA root zone, including of the ZONEMD record
 itself.
@@ -495,9 +495,9 @@ Eliminating Root Nameservers from the DNS" {{NOROOTS}} by Mark Allman.
 
 The authors would like to thank Joe Abley, Vint Cerf, John Crain,
 Marco Davids, Peter Koch, Matt Larson, Florian Obser, Swapneel
-Patnekar, Puneet Sood, Robert Story, Ondrej Sury, Suzanne Woolf, and
-many many others for their comments, suggestions and input to both
-past and current versions of this document.
+Patnekar, Puneet Sood, Robert Story, Ondrej Sury, Jinmei Tatuya,
+Suzanne Woolf, and many many others for their comments, suggestions
+and input to both past and current versions of this document.
 
 In addition, one of the authors would like to once again thank the
 bands "Infected Mushroom", "Kraftwerk", and "deadmau5" for providing
