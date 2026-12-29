@@ -364,16 +364,17 @@ Root Server System.
 
 {{RFC8806}} described an implementation mechanism where a copy of the
 IANA root zone could be run in an authoritative server running in
-parallel to the recursive resolver.  The recursive resolver could then
-be configured to simply point at this parallel server for obtaining
-data related to the IANA root zone instead of the RSS itself.
+parallel (logically local) to the recursive resolver.  This
+authoritative copy would use the AXFR DNS protocol option to transfer
+the root zone data on a regular basis from authoritative root zone
+servers that support AXFR transfers.
 
-Note that {{RFC8806}} required that the parallel server be running on
-a loopback address, but this specification removes that requirement.
-Instead, implementations MAY run the parallel service on any service
-address it can legitimately use.  However, such a server MUST NOT use
-an address of one of the official root server addresses in the root
-zone.
+A recursive resolver could then be configured to simply refer instead
+to this authoritative server for any queries to the IANA root zone
+instead of sending the queries to the RSS itself.
+
+Note that {{RFC7706}} required that the parallel server be running on
+a loopback address and {{RFC8806}} loosened this requirement.
 
 ### Zone loaded and served by Recursive Resolvers
 
